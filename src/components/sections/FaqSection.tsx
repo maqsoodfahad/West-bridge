@@ -254,7 +254,7 @@ export function FaqSection() {
             <div
               role="tablist"
               aria-label="FAQ categories"
-              className="flex gap-2.5 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+              className="grid grid-cols-2 gap-2.5 lg:flex lg:flex-col lg:overflow-visible"
             >
               {FAQ_GROUPS.map((group) => {
                 const Icon = group.icon;
@@ -266,15 +266,15 @@ export function FaqSection() {
                     aria-selected={isSelected}
                     type="button"
                     onClick={() => handleGroupChange(group.id)}
-                    className={`group flex shrink-0 items-center justify-between gap-3 rounded-xl border px-4 py-4 text-left transition-all duration-300 cursor-pointer lg:w-full lg:px-5 ${
+                    className={`group flex min-w-0 items-center justify-between gap-2 rounded-xl border px-3 py-3 text-left transition-all duration-300 cursor-pointer sm:px-4 sm:py-4 lg:w-full lg:px-5 ${
                       isSelected
                         ? "border-[#0A0E17] bg-[#0A0E17] text-white shadow-[0_16px_34px_-14px_rgba(10,14,23,0.65)]"
                         : "border-[#0A0E17]/12 bg-white text-[#4B5563] hover:border-[#D4AF37]/50 hover:bg-[#F5EFE0]/35"
                     }`}
                   >
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
                       <span
-                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 ${
                           isSelected
                             ? "bg-[#D4AF37] text-[#0A0E17]"
                             : "bg-[#F5EFE0] text-[#8A660D]"
@@ -290,7 +290,7 @@ export function FaqSection() {
                         >
                           {group.groupLabel} &bull; {group.items.length} Qs
                         </span>
-                        <span className="mt-0.5 block whitespace-nowrap text-sm font-bold">
+                        <span className="mt-0.5 block text-xs font-bold leading-tight sm:text-sm">
                           {group.title}
                         </span>
                       </div>
@@ -409,17 +409,17 @@ export function FaqSection() {
                           type="button"
                           onClick={() => toggleQuestion(item.q)}
                           aria-expanded={isOpen}
-                          className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left cursor-pointer sm:px-7 sm:py-6"
+                          className="flex w-full min-w-0 items-start justify-between gap-3 px-4 py-4 text-left cursor-pointer sm:gap-4 sm:px-7 sm:py-6"
                         >
-                          <div className="flex items-start gap-4">
+                          <div className="flex min-w-0 items-start gap-3 sm:gap-4">
                             <span
-                              className={`mt-1 font-mono text-xs font-bold ${
+                              className={`mt-1 shrink-0 font-mono text-xs font-bold ${
                                 isOpen ? "text-[#9A7412]" : "text-[#4B5563]/60"
                               }`}
                             >
                               {item.indexLabel}
                             </span>
-                            <div>
+                            <div className="min-w-0">
                               {searchQuery && (
                                 <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#9A7412]">
                                   {item.groupTitle}
@@ -462,7 +462,7 @@ export function FaqSection() {
                               }}
                               className="overflow-hidden"
                             >
-                              <p className="px-6 pb-6 pl-14 text-sm leading-relaxed text-[#4B5563] sm:px-7 sm:pl-16 sm:text-[15px]">
+                              <p className="px-4 pb-5 pl-12 text-sm leading-relaxed text-[#4B5563] sm:px-7 sm:pb-6 sm:pl-16 sm:text-[15px]">
                                 {item.a}
                               </p>
                             </motion.div>
